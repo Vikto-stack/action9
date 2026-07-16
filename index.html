@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разговор о пересортице — интерактив</title>
+    <!-- элегантный шрифт без засечек: Inter + Segoe UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9edf2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #1e2b3a;
+        }
+
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25), 
+                        0 4px 18px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid rgba(60, 80, 100, 0.12);
+            padding-bottom: 18px;
+        }
+
+        .header-icon {
+            background: #1e2b3a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+        }
+
+        .header h2 {
+            font-weight: 500;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: #0f1a26;
+        }
+
+        .header .badge {
+            margin-left: auto;
+            background: #d0d9e6;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 450;
+            color: #1f2e3f;
+            letter-spacing: 0.3px;
+            background: rgba(30, 43, 58, 0.06);
+            border: 1px solid rgba(30, 43, 58, 0.04);
+        }
+
+        .scene {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .dialog-bubble {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 20px 20px 20px 6px;
+            padding: 22px 28px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #1a2737;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            font-weight: 420;
+            letter-spacing: -0.01em;
+        }
+
+        .dialog-bubble strong {
+            color: #0b1a2b;
+            font-weight: 550;
+        }
+
+        .prompt {
+            margin-top: 24px;
+            margin-bottom: 28px;
+            font-weight: 420;
+            font-size: 1rem;
+            color: #2b3d52;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(220, 232, 245, 0.3);
+            padding: 10px 20px;
+            border-radius: 60px;
+            width: fit-content;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 12px 0 28px 0;
+        }
+
+        .btn {
+            flex: 1 1 220px;
+            background: white;
+            border: 1px solid rgba(30, 43, 58, 0.08);
+            padding: 16px 22px;
+            border-radius: 60px;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            font-weight: 480;
+            color: #1e2b3a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.7);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            border-color: #b0c6dc;
+            box-shadow: 0 8px 20px -10px rgba(0, 30, 50, 0.12);
+            transform: scale(1.01);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: #1e2b3a;
+            border-color: #1e2b3a;
+            color: white;
+            box-shadow: 0 6px 14px rgba(20, 40, 60, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: #26384b;
+            border-color: #26384b;
+            color: white;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid #c8d6e5;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            border-color: #9bb1cb;
+        }
+
+        .response-area {
+            margin-top: 28px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(60, 80, 100, 0.15);
+            transition: all 0.25s ease;
+        }
+
+        .response-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 28px;
+            box-shadow: 0 4px 20px rgba(0, 20, 30, 0.04);
+            border: 1px solid rgba(200, 215, 232, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .response-card .label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: #eef3f9;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #2b4057;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .response-card .quote {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #0d1e30;
+            font-weight: 420;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .response-card .explain {
+            background: #f1f5fb;
+            padding: 16px 22px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #1d3349;
+            border-left: 4px solid #849cb8;
+            margin-top: 6px;
+        }
+
+        .response-card .explain i {
+            opacity: 0.7;
+            font-style: normal;
+            background: rgba(0,0,0,0.02);
+            padding: 0 4px;
+        }
+
+        .fade-in {
+            animation: fadeUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .reset-area {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #cddae9;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #3d5670;
+            cursor: pointer;
+            transition: 0.2s ease;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .reset-btn:hover {
+            background: #e9eff6;
+            border-color: #a7bed8;
+            color: #1a2d42;
+        }
+
+        @media (max-width: 550px) {
+            .card { padding: 28px 18px; }
+            .dialog-bubble { padding: 18px 18px; font-size: 1rem; }
+            .btn { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" role="main">
+    <div class="header">
+        <span class="header-icon">📋</span>
+        <h2>Разговор о пересортице</h2>
+        <span class="badge">кейс</span>
+    </div>
+
+    <div class="scene">
+        <div class="dialog-bubble">
+            <strong>📌 Бухгалтер обнаружил</strong>, что учётная программа «сходит с ума» из-за того, что оператор перепутал артикулы товара <strong>«А»</strong> и <strong>«Б»</strong>.
+        </div>
+        <div class="prompt">
+            <span>🧾</span> Выберите, как ответит бухгалтер:
+        </div>
+    </div>
+
+    <!-- Кнопки выбора -->
+    <div class="btn-group">
+        <button class="btn btn-outline" id="btnOrdinary">🧑‍💼 Обычный бухгалтер</button>
+        <button class="btn btn-primary" id="btnPartner">🤝 Бухгалтер — бизнес-партнёр</button>
+    </div>
+
+    <!-- Контейнер для ответа -->
+    <div id="responseContainer" class="response-area">
+        <!-- сюда динамически вставляется ответ -->
+    </div>
+
+    <div class="reset-area">
+        <button class="reset-btn" id="resetBtn">⟳ начать заново</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const container = document.getElementById('responseContainer');
+
+        // шаблоны ответов
+        const ordinaryResponse = {
+            quote: `«Александр Владимирович, у нас отрицательные остатки по 41 счету. Нужно сторнировать 200 документов реализации и перепровести инвентаризацию».`,
+            explain: `Обычный бухгалтер мыслит в рамках учётных регистров и процедур. 
+            Его фокус — <strong>исправить ошибку в учёте</strong> любой ценой, даже если это потребует 
+            массовой ручной работы (сторно 200 документов). Он видит проблему как технический сбой, 
+            а не как бизнес-потерю. Его реакция — <i>«закрыть вопрос»</i> с точки зрения регламента, 
+            но при этом он не оценивает финансовые последствия для компании.`
+        };
+
+        const partnerResponse = {
+            quote: `«Александр Владимирович, из-за путаницы в артикулах мы сейчас списываем в себестоимость товар «А» вместо «Б». Разница в цене — 500 рублей. На 200 проданных единицах мы уже потеряли 100 тыс. рублей чистой прибыли. Предлагаю на час остановить продажи, поправить базу и провести инвентаризацию. Потери остановим».`,
+            explain: `Бухгалтер-бизнес-партнёр переводит учётную проблему на язык <strong>финансовых последствий</strong> 
+            и ценности бизнеса. Он не просто констатирует факт, а <strong>выражает потери в денежном измерении</strong>: 
+            <i>100 тыс. рублей чистой прибыли</i>. Он предлагает немедленное, но взвешенное решение 
+            (остановка продаж на час), чтобы <strong>остановить утечку денег</strong>. 
+            Такой подход демонстрирует проактивность, стратегическое мышление и заботу о конечном результате, 
+            а не только о бухгалтерских регистрах.`
+        };
+
+        // функция рендера
+        function renderResponse(type) {
+            const data = (type === 'ordinary') ? ordinaryResponse : partnerResponse;
+            const label = (type === 'ordinary') ? '🧾 Обычный бухгалтер' : '🤝 Бизнес-партнёр';
+
+            container.innerHTML = `
+                <div class="response-card fade-in">
+                    <div class="label">${label}</div>
+                    <div class="quote">${data.quote}</div>
+                    <div class="explain">${data.explain}</div>
+                </div>
+            `;
+        }
+
+        // обработчики кнопок
+        document.getElementById('btnOrdinary').addEventListener('click', function() {
+            renderResponse('ordinary');
+        });
+
+        document.getElementById('btnPartner').addEventListener('click', function() {
+            renderResponse('partner');
+        });
+
+        // сброс
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            container.innerHTML = ''; // очищаем
+            // можно также добавить лёгкий скролл к началу
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // дополнительно: при первом открытии можно показать подсказку — но оставим пустым
+        // но в условии не сказано, оставляем чисто.
+    })();
+</script>
+
+</body>
+</html>
